@@ -67,3 +67,7 @@
 ## 13. Takvimde ülke bayrakları ve round numarası düzeni
 
 > takvim sayfasında ülkelerin bayrakları da olsun. sıra numaralarının altındaki race yazısını da kaldır sadece sırası görünsün örneğin 1 austrailian grand prix gibi. round ile metin arasına da ülke bayrağını koy 01 (bayrak resmi) australian grand prix şeklinde
+
+## 14. Takım yöneticilerinin görev süresi gösterimi
+
+> takımlar sayfasında takım yöneticilerinin görev sürelerini (göreve başladığı tarih) - günümüz şeklinde göster

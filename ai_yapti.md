@@ -107,3 +107,8 @@ Bu dosya, projede tamamlanan işleri ve kararları başka bir yapay zekânın ve
 - [app.js](file:///d:/kod/sqlite-f1-sitesi/sqlite-f1-sitesi-frontend/app.js) içinde `countryFlagCodes` eşlemesini ve `renderCountryFlag` yardımcısını ekledim (`https://flagcdn.com/w80/{code}.png`).
 - `renderCalendar` içinde sıra numarasının altındaki `ROUND` yazısını kaldırdım ve sıra numarası ile Grand Prix başlığı arasına ülke bayrağını (`01 [bayrak] Australian Grand Prix`) yerleştirdim; ülke adlarını da `translateCountry` ile Türkçeleştirdim.
 - [styles.css](file:///d:/kod/sqlite-f1-sitesi/sqlite-f1-sitesi-frontend/styles.css) içinde `.race-card` ızgara sütunlarını bayrağa uygun şekilde masaüstü ve mobil ekranlarda güncelledim, `.race-flag` stilini ekledim.
+
+## Adım 14 — Takım yöneticilerinin görev süresi gösterimi
+
+- Kullanıcının istemini `prompt.md` dosyasına ekledim.
+- [app.js](file:///d:/kod/sqlite-f1-sitesi/sqlite-f1-sitesi-frontend/app.js) içinde `renderTeamProfile` bölümündeki yönetici görev süresi etiketini `${manager.active_from}+` yerine `${manager.active_from} - Günümüz` olarak güncelledim.

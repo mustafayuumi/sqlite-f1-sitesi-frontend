@@ -607,7 +607,7 @@ function renderTeamProfile(team, championships = null) {
           <strong>${escapeHtml(manager.full_name || manager.name)}</strong>
           <span>${escapeHtml([manager.role, translateCountry(manager.nationality)].filter(Boolean).join(" · "))}</span>
         </div>
-        <span class="mono-tag">${escapeHtml(manager.active_from ? `${manager.active_from}+` : "")}</span>
+        <span class="mono-tag">${escapeHtml(manager.active_from ? `${manager.active_from} - Günümüz` : "")}</span>
       </div>`).join("")
     : `<p class="page-intro">Yönetici kaydı bulunmuyor.</p>`;
 
