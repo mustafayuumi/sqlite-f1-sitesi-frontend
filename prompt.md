@@ -51,3 +51,7 @@
 ## 9. Pilot detay sayfasında resim, biyografi ve kariyer istatistikleri
 
 > pilotların üstüne tıklayınca açılan sayfada da pilot resmi, pilot biyografisi görünsün ardından aşağı kaydırınca çıktığı yarışlar görünsün. şampiyonluk sayısı podyum sayısı pole sayısı istatistikleri de görünsün, ekteki readmede api endpointleri yazıyor
+
+## 10. Kimi Antonelli biyografisi ve Türkçe ülke isimleri
+
+> kimi antonelli için biyografisinde tarihin en genç f1 şampiyonu olduğunu belirt, bütün pilotların ülke isimlerini de türkçe yaz

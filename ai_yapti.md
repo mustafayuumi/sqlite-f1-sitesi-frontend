@@ -77,3 +77,10 @@ Bu dosya, projede tamamlanan işleri ve kararları başka bir yapay zekânın ve
 - `renderDriverProfile` ve `buildDriverBiography` ile pilot detay sayfasının üst bölümüne pilot resmi (`driverPortrait` / `media/<driver_id>.png`), pilot biyografisi (`.profile-bio`) ve `Şampiyonluk`, `Podyum`, `Pole Pozisyonu` istatistik kartları (`.profile-stats` -> `titles`, `podiums`, `poles`) eklendi; hemen altında pilotun çıktığı yarışlar ve seans sonuçları listelenir.
 - [styles.css](file:///d:/kod/sqlite-f1-sitesi/sqlite-f1-sitesi-frontend/styles.css) içinde `.profile-avatar`, `.profile-bio`, `.profile-stats`, `.stat-card` stilleri ve mobil düzenlemeleri eklendi; [README.md](file:///d:/kod/sqlite-f1-sitesi/sqlite-f1-sitesi-frontend/README.md) yeni `/api/v1/drivers/career-stats` ve `/api/v1/drivers/{driver_id}/career-stats` endpointleriyle güncellendi.
 - Doğrulama: Canlı backend'de `/api/v1/drivers/verstappen/career-stats` (`titles: 4, podiums: 141, poles: 51`), `/api/v1/drivers/ayumu-iwasa/career-stats` (`0` değerleri) ve `/api/v1/drivers/career-stats` (37 pilot) doğrulandı; `git diff --check` temiz geçti.
+
+## Adım 10 — Kimi Antonelli biyografisi ve Türkçe ülke isimleri
+
+- Kullanıcının istemini `prompt.md` dosyasına ekledim.
+- [app.js](file:///d:/kod/sqlite-f1-sitesi/sqlite-f1-sitesi-frontend/app.js) içinde `countryNamesTr` sözlüğü ve `translateCountry` yardımcısını ekleyerek canlı API'den gelen tüm pilot ülke isimlerini (22 benzersiz ülke adı) Türkçeleştirdim; pilot kartlarında (`renderDrivers`), pilot detay başlığında (`renderDriverProfile`) ve pilot biyografilerinde (`buildDriverBiography`) bu Türkçe adların kullanılmasını sağladım.
+- `buildDriverBiography` içinde `driver.id === "antonelli"` için `"Tarihin en genç F1 şampiyonudur."` ifadesini ekledim.
+- Doğrulama: `git diff --check` temiz geçti.

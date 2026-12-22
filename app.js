@@ -6,6 +6,42 @@ let activeApiBase = API_BASES[0];
 const SEASON = 2026;
 const app = document.querySelector("#app");
 
+const countryNamesTr = {
+  Argentina: "Arjantin",
+  Australia: "Avustralya",
+  Austria: "Avusturya",
+  Belgium: "Belçika",
+  Brazil: "Brezilya",
+  Bulgaria: "Bulgaristan",
+  Canada: "Kanada",
+  China: "Çin",
+  Denmark: "Danimarka",
+  Estonia: "Estonya",
+  Finland: "Finlandiya",
+  France: "Fransa",
+  Germany: "Almanya",
+  Italy: "İtalya",
+  Japan: "Japonya",
+  Mexico: "Meksika",
+  Monaco: "Monako",
+  Netherlands: "Hollanda",
+  "New Zealand": "Yeni Zelanda",
+  Spain: "İspanya",
+  Sweden: "İsveç",
+  Switzerland: "İsviçre",
+  Thailand: "Tayland",
+  UK: "Birleşik Krallık",
+  "United Kingdom": "Birleşik Krallık",
+  USA: "Amerika Birleşik Devletleri",
+  "United States": "Amerika Birleşik Devletleri",
+  "United States of America": "Amerika Birleşik Devletleri",
+};
+
+function translateCountry(country) {
+  if (!country) return "";
+  return countryNamesTr[country] || country;
+}
+
 const sessionLabels = {
   practice_1: "Antrenman 1",
   practice_2: "Antrenman 2",
@@ -249,7 +285,7 @@ function renderDrivers(drivers) {
       </div>
       <div class="driver-info">
         <h2>${escapeHtml(driver.name)}</h2>
-        <p>${escapeHtml([driver.code, driver.nationality].filter(Boolean).join(" · "))}</p>
+        <p>${escapeHtml([driver.code, translateCountry(driver.nationality)].filter(Boolean).join(" · "))}</p>
       </div>
       <span class="driver-card-arrow" aria-hidden="true">↗</span>
     </a>`).join("");
@@ -268,9 +304,14 @@ function buildDriverBiography(driver, careerStats, latestTeam, results) {
   const gpCount = new Set(results.map((item) => String(item.grand_prix_id))).size;
   const parts = [];
   const introBits = [driver.name];
-  if (driver.nationality) introBits.push(`${driver.nationality} uyruklu`);
+  const nationalityTr = translateCountry(driver.nationality);
+  if (nationalityTr) introBits.push(`${nationalityTr} uyruklu`);
   introBits.push("Formula 1 pilotudur.");
   parts.push(introBits.join(" "));
+
+  if (driver.id === "antonelli") {
+    parts.push("Tarihin en genç F1 şampiyonudur.");
+  }
 
   const seasonBits = [];
   if (driver.driver_number !== null && driver.driver_number !== undefined) {
@@ -337,7 +378,7 @@ function renderDriverProfile(profile, careerStats = null) {
     <section class="profile-top">
       <div class="profile-avatar">${driverPortrait(driver)}</div>
       <span class="profile-number">${escapeHtml(driver.driver_number ?? "—")}</span>
-      <div class="profile-identity"><p class="eyebrow">Pilot profili · ${SEASON}</p><h1>${escapeHtml(driver.name)}</h1><p>${escapeHtml([driver.code, driver.nationality].filter(Boolean).join(" · "))}</p></div>
+      <div class="profile-identity"><p class="eyebrow">Pilot profili · ${SEASON}</p><h1>${escapeHtml(driver.name)}</h1><p>${escapeHtml([driver.code, translateCountry(driver.nationality)].filter(Boolean).join(" · "))}</p></div>
       <div class="profile-team"><span>Sezon takımı</span><strong>${escapeHtml(latestTeam || "Veri bekleniyor")}</strong></div>
     </section>
     <section class="profile-bio">
