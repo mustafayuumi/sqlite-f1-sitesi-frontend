@@ -100,3 +100,10 @@ Bu dosya, projede tamamlanan işleri ve kararları başka bir yapay zekânın ve
 - Kullanıcının istemini `prompt.md` dosyasına ekledim.
 - 2026 sezonunda yer alan 11 takımın gerçek resmi logolarını `media.formula1.com` (`common/f1/2026/{team}/2026{team}logo.png`) üzerinden indirerek `media/<team_id>.png` dosyalarının üzerine yazdım (`alpine.png`, `aston-martin.png`, `audi.png`, `cadillac.png`, `ferrari.png`, `haas.png`, `mclaren.png`, `mercedes.png`, `racing-bulls.png`, `red-bull.png`, `williams.png`).
 - [styles.css](file:///d:/kod/sqlite-f1-sitesi/sqlite-f1-sitesi-frontend/styles.css) içinde `.team-avatar img` kuralını `object-fit: contain; padding: 8px;` olarak güncelleyerek şeffaf arka planlı resmi logoların kesilmeden görünmesini sağladım.
+
+## Adım 13 — Takvimde ülke bayrakları ve round numarası düzeni
+
+- Kullanıcının istemini `prompt.md` dosyasına ekledim.
+- [app.js](file:///d:/kod/sqlite-f1-sitesi/sqlite-f1-sitesi-frontend/app.js) içinde `countryFlagCodes` eşlemesini ve `renderCountryFlag` yardımcısını ekledim (`https://flagcdn.com/w80/{code}.png`).
+- `renderCalendar` içinde sıra numarasının altındaki `ROUND` yazısını kaldırdım ve sıra numarası ile Grand Prix başlığı arasına ülke bayrağını (`01 [bayrak] Australian Grand Prix`) yerleştirdim; ülke adlarını da `translateCountry` ile Türkçeleştirdim.
+- [styles.css](file:///d:/kod/sqlite-f1-sitesi/sqlite-f1-sitesi-frontend/styles.css) içinde `.race-card` ızgara sütunlarını bayrağa uygun şekilde masaüstü ve mobil ekranlarda güncelledim, `.race-flag` stilini ekledim.

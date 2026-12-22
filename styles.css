@@ -63,10 +63,12 @@ h2 { letter-spacing: -.8px; }
 .section-meta { color: var(--muted); font: 11px var(--mono); }
 
 .race-list { display: grid; gap: 10px; }
-.race-card { display: grid; grid-template-columns: 74px minmax(0, 1fr) minmax(130px, .7fr) 44px; align-items: center; gap: 20px; min-height: 105px; padding: 15px 20px; border: 1px solid var(--line); background: linear-gradient(110deg, rgb(20 25 34 / 2%), transparent 56%), var(--surface); transition: border-color .2s ease, transform .2s ease, background .2s ease; }
+.race-card { display: grid; grid-template-columns: 44px 44px minmax(0, 1fr) minmax(130px, .7fr) 44px; align-items: center; gap: 18px; min-height: 92px; padding: 15px 20px; border: 1px solid var(--line); background: linear-gradient(110deg, rgb(20 25 34 / 2%), transparent 56%), var(--surface); transition: border-color .2s ease, transform .2s ease, background .2s ease; }
 a.race-card:hover { transform: translateY(-2px); border-color: #c4c9d1; background-color: #fafbfc; }
 .race-round { color: var(--muted); font: 11px var(--mono); letter-spacing: .7px; }
-.race-round strong { display: block; margin-bottom: 5px; color: var(--red); font-size: 20px; }
+.race-round strong { display: block; color: var(--red); font-size: 22px; line-height: 1; }
+.race-flag { width: 42px; height: 28px; object-fit: cover; border: 1px solid var(--line); border-radius: 4px; display: block; }
+.race-flag-placeholder { width: 42px; height: 28px; display: block; }
 .race-name { overflow: hidden; margin: 0; font-size: 16px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
 .race-location { margin: 5px 0 0; color: var(--muted); font-size: 12px; }
 .race-date { color: #4a505b; font: 11px/1.6 var(--mono); }
@@ -196,10 +198,11 @@ a.race-card:hover { transform: translateY(-2px); border-color: #c4c9d1; backgrou
   .hero { align-items: flex-start; }
   .hero-count { min-width: 94px; padding: 14px; }
   .hero-count strong { font-size: 26px; }
-  .race-card { grid-template-columns: 54px minmax(0, 1fr) 35px; gap: 13px; padding: 14px; }
-  .race-date { grid-column: 2; grid-row: 2; margin-top: -13px; font-size: 10px; }
+  .race-card { grid-template-columns: 36px 36px minmax(0, 1fr) 35px; gap: 12px; padding: 14px; }
+  .race-flag, .race-flag-placeholder { width: 34px; height: 22px; }
+  .race-date { grid-column: 3; grid-row: 2; margin-top: -10px; font-size: 10px; }
   .race-date span { display: inline; margin-left: 6px; }
-  .race-arrow { grid-column: 3; grid-row: 1 / span 2; }
+  .race-arrow { grid-column: 4; grid-row: 1 / span 2; }
   .driver-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .team-grid { grid-template-columns: 1fr; }
   .team-profile-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -223,7 +226,8 @@ a.race-card:hover { transform: translateY(-2px); border-color: #c4c9d1; backgrou
   .hero { gap: 14px; }
   .hero-count { min-width: 80px; padding: 12px; }
   .hero-count span { font-size: 8px; }
-  .race-card { grid-template-columns: 42px minmax(0, 1fr) 22px; gap: 10px; padding: 12px; }
+  .race-card { grid-template-columns: 30px 30px minmax(0, 1fr) 22px; gap: 10px; padding: 12px; }
+  .race-flag, .race-flag-placeholder { width: 30px; height: 20px; }
   .race-round strong { font-size: 17px; }
   .race-name { font-size: 14px; }
   .race-location { font-size: 11px; }

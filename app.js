@@ -172,13 +172,48 @@ function parseRoute() {
   return { path: path || "/", params: new URLSearchParams(query) };
 }
 
+const countryFlagCodes = {
+  Australia: "au",
+  Austria: "at",
+  Azerbaijan: "az",
+  Bahrain: "bh",
+  Belgium: "be",
+  Brazil: "br",
+  Canada: "ca",
+  China: "cn",
+  Hungary: "hu",
+  Italy: "it",
+  Japan: "jp",
+  Malaysia: "my",
+  Mexico: "mx",
+  Monaco: "mc",
+  Netherlands: "nl",
+  Qatar: "qa",
+  "Saudi Arabia": "sa",
+  Singapore: "sg",
+  Spain: "es",
+  UK: "gb",
+  "United Arab Emirates": "ae",
+  "United Kingdom": "gb",
+  USA: "us",
+  "United States": "us",
+  "United States of America": "us",
+};
+
+function renderCountryFlag(country) {
+  const code = countryFlagCodes[country];
+  if (!code) return `<span class="race-flag-placeholder" aria-hidden="true"></span>`;
+  return `<img class="race-flag" src="https://flagcdn.com/w80/${code}.png" alt="${escapeHtml(translateCountry(country))} bayrağı" loading="lazy">`;
+}
+
 function renderCalendar(races) {
   const cards = races.map((race) => `
     <a class="race-card" href="#/grand-prix/${encodeURIComponent(race.id)}">
-      <div class="race-round"><strong>${String(race.round).padStart(2, "0")}</strong>ROUND</div>
+      <div class="race-round"><strong>${String(race.round).padStart(2, "0")}</strong></div>
+      ${renderCountryFlag(race.country)}
       <div>
         <h2 class="race-name">${escapeHtml(race.name)}</h2>
-        <p class="race-location">${escapeHtml([race.circuit_name, race.country].filter(Boolean).join(" · ") || "Konum açıklanmadı")}</p>
+        <p class="race-location">${escapeHtml([race.circuit_name, translateCountry(race.country)].filter(Boolean).join(" · ") || "Konum açıklanmadı")}</p>
       </div>
       <div class="race-date">${formatDate(race.start_date)}<span>${race.end_date ? `— ${formatDate(race.end_date)}` : "Yarış hafta sonu"}</span></div>
       <span class="race-arrow" aria-hidden="true">→</span>
