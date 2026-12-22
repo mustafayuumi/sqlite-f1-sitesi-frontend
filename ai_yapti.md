@@ -112,3 +112,15 @@ Bu dosya, projede tamamlanan işleri ve kararları başka bir yapay zekânın ve
 
 - Kullanıcının istemini `prompt.md` dosyasına ekledim.
 - [app.js](file:///d:/kod/sqlite-f1-sitesi/sqlite-f1-sitesi-frontend/app.js) içinde `renderTeamProfile` bölümündeki yönetici görev süresi etiketini `${manager.active_from}+` yerine `${manager.active_from} - Günümüz` olarak güncelledim.
+
+## Adım 15 — Takvim, pilotlar ve takımlar sayfalarında arama kutusu
+
+- Kullanıcının istemini `prompt.md` dosyasına ekledim.
+- [app.js](file:///d:/kod/sqlite-f1-sitesi/sqlite-f1-sitesi-frontend/app.js) içinde `renderSearchToolbar`, `renderSearchEmpty` ve `bindCardSearch` yardımcılarını ekleyerek Takvim (`.race-name`), Pilotlar (`.driver-info h2`) ve Takımlar (`.team-info h2`) sayfalarına arama kutusu ekledim.
+- Arama kutusu görseldeki tüm kurallara uygundur: yalnızca kart başlıklarını filtreler, büyük/küçük harf duyarsızdır ve baş/sondaki boşlukları yok sayar (`trim().toLocaleLowerCase("tr-TR")`), yazdıkça (`input`) canlı çalışır ve eşleşen kart sayısını gösterir, eşleşme yoksa boş sonuç mesajı gösterir, `Temizle` düğmesi kutuyu boşaltır ve tüm kartları tekrar gösterir.
+- [styles.css](file:///d:/kod/sqlite-f1-sitesi/sqlite-f1-sitesi-frontend/styles.css) içinde sitenin açık temasına uyumlu `.search-toolbar`, `.search-input-wrap`, `.search-input`, `.search-clear`, `.search-count` ve `.is-hidden` stillerini ekledim.
+
+## Adım 16 — Takvim aramasında Türkçe ülke adı desteği
+
+- Kullanıcının istemini `prompt.md` dosyasına ekledim.
+- [app.js](file:///d:/kod/sqlite-f1-sitesi/sqlite-f1-sitesi-frontend/app.js) içinde takvim kartlarına `data-search-country` özelliğiyle Türkçe ülke adını (`translateCountry(race.country)`) ekledim ve `bindCardSearch` işlevine `extraAttr` desteği ekleyerek takvim aramasında hem Grand Prix başlığının hem de Türkçe ülke adının aranabilmesini sağladım (ör. `"çin"` yazınca `Chinese Grand Prix` bulunur).

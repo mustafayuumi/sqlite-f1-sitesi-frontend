@@ -206,9 +206,64 @@ function renderCountryFlag(country) {
   return `<img class="race-flag" src="https://flagcdn.com/w80/${code}.png" alt="${escapeHtml(translateCountry(country))} bayrağı" loading="lazy">`;
 }
 
+function renderSearchToolbar({ placeholder, count, label }) {
+  return `
+    <div class="search-toolbar" data-search-toolbar>
+      <div class="search-input-wrap">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input class="search-input" type="search" placeholder="${escapeHtml(placeholder)}" aria-label="${escapeHtml(label)}" data-search-input autocomplete="off">
+      </div>
+      <button class="search-clear" type="button" data-search-clear>Temizle</button>
+      <span class="search-count" data-search-count aria-live="polite">${count} sonuç</span>
+    </div>`;
+}
+
+function renderSearchEmpty(message) {
+  return `<div class="empty-state search-empty is-hidden" data-search-empty><span class="empty-mark">?</span><h2>Sonuç bulunamadı</h2><p>${escapeHtml(message)}</p></div>`;
+}
+
+function bindCardSearch({ listSelector, cardSelector, titleSelector, extraAttr = null, emptyMessage }) {
+  const input = app.querySelector("[data-search-input]");
+  const clearButton = app.querySelector("[data-search-clear]");
+  const countEl = app.querySelector("[data-search-count]");
+  const emptyEl = app.querySelector("[data-search-empty]");
+  const listEl = app.querySelector(listSelector);
+  if (!input || !clearButton || !countEl || !emptyEl || !listEl) return;
+
+  const cards = [...listEl.querySelectorAll(cardSelector)];
+
+  function applyFilter() {
+    const query = input.value.trim().toLocaleLowerCase("tr-TR");
+    let visibleCount = 0;
+
+    cards.forEach((card) => {
+      const titleEl = card.querySelector(titleSelector);
+      const titleText = (titleEl?.textContent || "").trim().toLocaleLowerCase("tr-TR");
+      const extraText = extraAttr ? (card.getAttribute(extraAttr) || "").trim().toLocaleLowerCase("tr-TR") : "";
+      const matches = !query || titleText.includes(query) || (extraText && extraText.includes(query));
+      card.classList.toggle("is-hidden", !matches);
+      if (matches) visibleCount += 1;
+    });
+
+    countEl.textContent = `${visibleCount} sonuç`;
+    emptyEl.classList.toggle("is-hidden", visibleCount > 0);
+  }
+
+  input.addEventListener("input", applyFilter);
+  clearButton.addEventListener("click", () => {
+    input.value = "";
+    applyFilter();
+    input.focus();
+  });
+
+  if (emptyMessage) {
+    emptyEl.querySelector("p").textContent = emptyMessage;
+  }
+}
+
 function renderCalendar(races) {
   const cards = races.map((race) => `
-    <a class="race-card" href="#/grand-prix/${encodeURIComponent(race.id)}">
+    <a class="race-card" href="#/grand-prix/${encodeURIComponent(race.id)}" data-search-country="${escapeHtml(translateCountry(race.country))}">
       <div class="race-round"><strong>${String(race.round).padStart(2, "0")}</strong></div>
       ${renderCountryFlag(race.country)}
       <div>
@@ -229,7 +284,17 @@ function renderCalendar(races) {
       <div class="hero-count"><strong>${String(races.length).padStart(2, "0")}</strong><span>Grand Prix</span></div>
     </section>
     <div class="section-heading"><h2>${SEASON} sezonu</h2><span class="section-meta">${races.length} YARIŞ HAFTA SONU</span></div>
-    ${races.length ? `<div class="race-list">${cards}</div>` : `<div class="empty-state"><span class="empty-mark">—</span><h2>Takvimde yarış bulunamadı</h2><p>Backend henüz ${SEASON} sezonu için Grand Prix kaydı sunmuyor.</p></div>`}`;
+    ${races.length
+      ? `${renderSearchToolbar({ placeholder: "Grand Prix ara...", count: races.length, label: "Grand Prix ara" })}<div class="race-list">${cards}</div>${renderSearchEmpty("Aramanızla eşleşen Grand Prix bulunamadı.")}`
+      : `<div class="empty-state"><span class="empty-mark">—</span><h2>Takvimde yarış bulunamadı</h2><p>Backend henüz ${SEASON} sezonu için Grand Prix kaydı sunmuyor.</p></div>`}`;
+  if (races.length) {
+    bindCardSearch({
+      listSelector: ".race-list",
+      cardSelector: ".race-card",
+      titleSelector: ".race-name",
+      extraAttr: "data-search-country",
+    });
+  }
 }
 
 function formatPosition(position) {
@@ -330,7 +395,16 @@ function renderDrivers(drivers) {
       <div><p class="eyebrow">Grid · ${SEASON}</p><h1>Pilotlar<span style="color:var(--red)">.</span></h1><p class="page-intro">Sezonun grid'ini tanı. Her pilotun takımını ve hafta sonu hafta sonu performansını incele.</p></div>
       <div class="hero-count"><strong>${String(drivers.length).padStart(2, "0")}</strong><span>pilot</span></div>
     </section>
-    ${drivers.length ? `<div class="driver-grid">${cards}</div>` : `<div class="empty-state"><span class="empty-mark">—</span><h2>Pilot verisi bulunamadı</h2><p>Backend henüz ${SEASON} sezonu için pilot listesi sunmuyor.</p></div>`}`;
+    ${drivers.length
+      ? `${renderSearchToolbar({ placeholder: "Pilot ara...", count: drivers.length, label: "Pilot ara" })}<div class="driver-grid">${cards}</div>${renderSearchEmpty("Aramanızla eşleşen pilot bulunamadı.")}`
+      : `<div class="empty-state"><span class="empty-mark">—</span><h2>Pilot verisi bulunamadı</h2><p>Backend henüz ${SEASON} sezonu için pilot listesi sunmuyor.</p></div>`}`;
+  if (drivers.length) {
+    bindCardSearch({
+      listSelector: ".driver-grid",
+      cardSelector: ".driver-card",
+      titleSelector: ".driver-info h2",
+    });
+  }
 }
 
 function buildDriverBiography(driver, careerStats, latestTeam, results) {
@@ -576,7 +650,16 @@ function renderTeams(teams) {
       </div>
       <div class="hero-count"><strong>${String(teams.length).padStart(2, "0")}</strong><span>takım</span></div>
     </section>
-    ${teams.length ? `<div class="team-grid">${cards}</div>` : `<div class="empty-state"><span class="empty-mark">—</span><h2>Takım verisi bulunamadı</h2><p>Backend henüz ${SEASON} sezonu için takım listesi sunmuyor.</p></div>`}`;
+    ${teams.length
+      ? `${renderSearchToolbar({ placeholder: "Takım ara...", count: teams.length, label: "Takım ara" })}<div class="team-grid">${cards}</div>${renderSearchEmpty("Aramanızla eşleşen takım bulunamadı.")}`
+      : `<div class="empty-state"><span class="empty-mark">—</span><h2>Takım verisi bulunamadı</h2><p>Backend henüz ${SEASON} sezonu için takım listesi sunmuyor.</p></div>`}`;
+  if (teams.length) {
+    bindCardSearch({
+      listSelector: ".team-grid",
+      cardSelector: ".team-card",
+      titleSelector: ".team-info h2",
+    });
+  }
 }
 
 function renderTeamProfile(team, championships = null) {

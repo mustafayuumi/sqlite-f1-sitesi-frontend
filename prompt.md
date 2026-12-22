@@ -71,3 +71,11 @@
 ## 14. Takım yöneticilerinin görev süresi gösterimi
 
 > takımlar sayfasında takım yöneticilerinin görev sürelerini (göreve başladığı tarih) - günümüz şeklinde göster
+
+## 15. Takvim, pilotlar ve takımlar sayfalarında arama kutusu
+
+> takvim, pilotlar ve takımlar sayfalarına görseldeki arama kurallarına uygun arama kutuları ekle site temasına uygun renkte ve yapıda olsun
+
+## 16. Takvim aramasında Türkçe ülke adı desteği
+
+> takvimde aramada ülke ismini türkçe yazınca da bulsun çin yazınca da chinese grand prixi bulsun örnek olarak
