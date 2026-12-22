@@ -84,3 +84,19 @@ Bu dosya, projede tamamlanan işleri ve kararları başka bir yapay zekânın ve
 - [app.js](file:///d:/kod/sqlite-f1-sitesi/sqlite-f1-sitesi-frontend/app.js) içinde `countryNamesTr` sözlüğü ve `translateCountry` yardımcısını ekleyerek canlı API'den gelen tüm pilot ülke isimlerini (22 benzersiz ülke adı) Türkçeleştirdim; pilot kartlarında (`renderDrivers`), pilot detay başlığında (`renderDriverProfile`) ve pilot biyografilerinde (`buildDriverBiography`) bu Türkçe adların kullanılmasını sağladım.
 - `buildDriverBiography` içinde `driver.id === "antonelli"` için `"Tarihin en genç F1 şampiyonudur."` ifadesini ekledim.
 - Doğrulama: `git diff --check` temiz geçti.
+
+## Adım 11 — Takımlar sayfası ve takım görselleri
+
+- `prompt.md` dosyasındaki kalıcı kurallar gereği kullanıcının yeni istemini `prompt.md` dosyasına ekledim.
+- Canlı backend'den (`http://localhost:5000/api/v1/teams`, `/api/v1/teams/{team_id}`, `/api/v1/teams/{team_id}/championships`) 2026 sezonuna katılan 11 takımın (Alpine, Aston Martin, Audi, Cadillac, Ferrari, Haas F1 Team, McLaren, Mercedes, Racing Bulls, Red Bull Racing, Williams) veri yapısını doğruladım.
+- Pilot görselleriyle aynı düzende (`media/<team_id>.png`) 11 takım için görsel dosyalarını `media/` klasöründe oluşturdum (`alpine.png`, `aston-martin.png`, `audi.png`, `cadillac.png`, `ferrari.png`, `haas.png`, `mclaren.png`, `mercedes.png`, `racing-bulls.png`, `red-bull.png`, `williams.png`).
+- [index.html](file:///d:/kod/sqlite-f1-sitesi/sqlite-f1-sitesi-frontend/index.html) üst menüsünde `Pilotlar` bağlantısının yanına `Takımlar` (`#/teams`) bağlantısını ekledim.
+- [app.js](file:///d:/kod/sqlite-f1-sitesi/sqlite-f1-sitesi-frontend/app.js) içinde `teamPortrait`, `teamFallbackSvg`, `renderTeams` ve `renderTeamProfile` işlevlerini ekleyerek `#/teams` (tüm katılan takımlar) ve `#/teams/{team_id}` (takım detayları, istatistikler, pilotlar, yöneticiler ve geçmiş takımlar şampiyonluğu sıralamaları) rotalarını bağladım; ülke adları `translateCountry` ile Türkçeleştirildi.
+- [styles.css](file:///d:/kod/sqlite-f1-sitesi/sqlite-f1-sitesi-frontend/styles.css) içine `.team-grid`, `.team-card`, `.team-avatar`, `.team-profile-stats`, `.team-section-grid`, `.info-panel`, `.info-row`, `.title-years` ve mobil uyumlu medya sorgularını ekledim.
+- Doğrulama: `node --check app.js` ve `git diff --check` çalıştırıldı.
+
+## Adım 12 — Gerçek resmi takım logoları
+
+- Kullanıcının istemini `prompt.md` dosyasına ekledim.
+- 2026 sezonunda yer alan 11 takımın gerçek resmi logolarını `media.formula1.com` (`common/f1/2026/{team}/2026{team}logo.png`) üzerinden indirerek `media/<team_id>.png` dosyalarının üzerine yazdım (`alpine.png`, `aston-martin.png`, `audi.png`, `cadillac.png`, `ferrari.png`, `haas.png`, `mclaren.png`, `mercedes.png`, `racing-bulls.png`, `red-bull.png`, `williams.png`).
+- [styles.css](file:///d:/kod/sqlite-f1-sitesi/sqlite-f1-sitesi-frontend/styles.css) içinde `.team-avatar img` kuralını `object-fit: contain; padding: 8px;` olarak güncelleyerek şeffaf arka planlı resmi logoların kesilmeden görünmesini sağladım.

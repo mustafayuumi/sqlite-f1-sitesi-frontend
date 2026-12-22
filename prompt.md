@@ -55,3 +55,11 @@
 ## 10. Kimi Antonelli biyografisi ve Türkçe ülke isimleri
 
 > kimi antonelli için biyografisinde tarihin en genç f1 şampiyonu olduğunu belirt, bütün pilotların ülke isimlerini de türkçe yaz
+
+## 11. Takımlar sayfası ve takım görselleri
+
+> pilotlar sayfasının yanında takımlar sayfası olsun katılan takımlar görünsün. ekteki readmede ihtiyacnı olan endpointler var. ayrıca prompt.md dosyasında geçmiş promptlar var her promptta yapılmasını istediğim işlemler halen geçerli yapılmaya devam etsin. takım resimlerini pilot resimleriyle aynı şekilde depola
+
+## 12. Gerçek takım logoları
+
+> takım logoları takımların gerçekten kullandığı logolar olsun logoları değiştir.

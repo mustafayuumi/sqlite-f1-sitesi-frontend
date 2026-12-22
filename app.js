@@ -155,6 +155,7 @@ async function mapWithConcurrency(items, limit, worker) {
 function updateNavigation(route) {
   let activeNav = "calendar";
   if (route.startsWith("/drivers")) activeNav = "drivers";
+  else if (route.startsWith("/teams")) activeNav = "teams";
   else if (route.startsWith("/qualifying")) activeNav = "qualifying";
   else if (route.startsWith("/practice")) activeNav = "practice";
 
@@ -505,6 +506,127 @@ async function switchGpBlockSession(button) {
   }
 }
 
+const teamFallbackSvg = `<svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+  <rect x="8" y="12" width="32" height="24" rx="4" stroke="currentColor" stroke-width="2.2"/>
+  <path d="M16 24h16M24 18v12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+</svg>`;
+
+function teamPortrait(team) {
+  const imageUrl = team.image_url || team.logo_url || `media/${encodeURIComponent(team.id)}.png`;
+  return `<img src="${escapeHtml(imageUrl)}" alt="${escapeHtml(team.name)}" loading="lazy" data-team-avatar>`;
+}
+
+function renderTeams(teams) {
+  const cards = teams.map((team) => `
+    <a class="team-card" href="#/teams/${encodeURIComponent(team.id)}">
+      <div class="team-avatar">${teamPortrait(team)}</div>
+      <div class="team-info">
+        <h2>${escapeHtml(team.name)}</h2>
+        <p class="team-full-name">${escapeHtml(team.full_name || "")}</p>
+        <div class="team-meta">
+          <span>${escapeHtml(translateCountry(team.country) || "—")}</span>
+          <span>Şampiyonluk: <strong>${escapeHtml(team.constructors_titles ?? 0)}</strong></span>
+          <span>Galibiyet: <strong>${escapeHtml(team.wins ?? 0)}</strong></span>
+        </div>
+      </div>
+      <span class="driver-card-arrow" aria-hidden="true">↗</span>
+    </a>`).join("");
+
+  app.innerHTML = `
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Constructors · ${SEASON}</p>
+        <h1>Takımlar<span style="color:var(--red)">.</span></h1>
+        <p class="page-intro">${SEASON} Formula 1 sezonunda mücadele eden takımları, yöneticilerini, pilotlarını ve şampiyonluk geçmişlerini incele.</p>
+      </div>
+      <div class="hero-count"><strong>${String(teams.length).padStart(2, "0")}</strong><span>takım</span></div>
+    </section>
+    ${teams.length ? `<div class="team-grid">${cards}</div>` : `<div class="empty-state"><span class="empty-mark">—</span><h2>Takım verisi bulunamadı</h2><p>Backend henüz ${SEASON} sezonu için takım listesi sunmuyor.</p></div>`}`;
+}
+
+function renderTeamProfile(team, championships = null) {
+  const managers = Array.isArray(team.managers) ? team.managers : [];
+  const drivers = Array.isArray(team.drivers) ? team.drivers : [];
+  const history = Array.isArray(championships?.history)
+    ? championships.history
+    : (Array.isArray(team.championship_history) ? team.championship_history : []);
+  const titleYears = Array.isArray(championships?.title_years)
+    ? championships.title_years
+    : (Array.isArray(team.title_years) ? team.title_years : []);
+
+  const driversHtml = drivers.length
+    ? drivers.map((driver) => `
+      <a class="info-row" href="#/drivers/${encodeURIComponent(driver.id)}">
+        <div>
+          <strong>${escapeHtml(driver.name)}</strong>
+          <span>${escapeHtml([driver.code, translateCountry(driver.nationality)].filter(Boolean).join(" · "))}</span>
+        </div>
+        <span class="mono-tag">#${escapeHtml(driver.driver_number ?? "—")}</span>
+      </a>`).join("")
+    : `<p class="page-intro">Pilot kaydı bulunmuyor.</p>`;
+
+  const managersHtml = managers.length
+    ? managers.map((manager) => `
+      <div class="info-row">
+        <div>
+          <strong>${escapeHtml(manager.full_name || manager.name)}</strong>
+          <span>${escapeHtml([manager.role, translateCountry(manager.nationality)].filter(Boolean).join(" · "))}</span>
+        </div>
+        <span class="mono-tag">${escapeHtml(manager.active_from ? `${manager.active_from}+` : "")}</span>
+      </div>`).join("")
+    : `<p class="page-intro">Yönetici kaydı bulunmuyor.</p>`;
+
+  const historyRows = history.map((item) => `
+    <tr>
+      <td class="points">${escapeHtml(item.year)}</td>
+      <td class="position ${item.position === 1 ? "top-three" : ""}">${escapeHtml(item.position_text || item.position || "—")}</td>
+      <td class="points">${escapeHtml(item.points ?? "—")}</td>
+    </tr>`).join("");
+
+  const titleYearsHtml = titleYears.length
+    ? `<div class="title-years">${titleYears.map((year) => `<span class="year-pill">${escapeHtml(year)}</span>`).join("")}</div>`
+    : "";
+
+  app.innerHTML = `
+    <a class="back-link" href="#/teams">← Takımlara dön</a>
+    <section class="profile-top">
+      <div class="profile-avatar">${teamPortrait(team)}</div>
+      <div class="profile-identity">
+        <p class="eyebrow">Takım profili · ${SEASON}</p>
+        <h1>${escapeHtml(team.name)}</h1>
+        <p>${escapeHtml([team.full_name, translateCountry(team.country)].filter(Boolean).join(" · "))}</p>
+      </div>
+      <div class="profile-team">
+        <span>Merkez</span>
+        <strong>${escapeHtml(team.base || "—")}</strong>
+      </div>
+    </section>
+    <section class="team-profile-stats" aria-label="Takım istatistikleri">
+      <div class="stat-card"><span>Takımlar Şampiyonluğu</span><strong>${escapeHtml(team.constructors_titles ?? 0)}</strong></div>
+      <div class="stat-card"><span>Pilotlar Şampiyonluğu</span><strong>${escapeHtml(team.drivers_titles ?? 0)}</strong></div>
+      <div class="stat-card"><span>Galibiyet</span><strong>${escapeHtml(team.wins ?? 0)}</strong></div>
+      <div class="stat-card"><span>Pole Pozisyonu</span><strong>${escapeHtml(team.poles ?? 0)}</strong></div>
+    </section>
+    <div class="team-section-grid">
+      <section class="info-panel">
+        <h2>Pilotlar (${drivers.length})</h2>
+        <div class="info-list">${driversHtml}</div>
+      </section>
+      <section class="info-panel">
+        <h2>Yöneticiler (${managers.length})</h2>
+        <div class="info-list">${managersHtml}</div>
+      </section>
+    </div>
+    <section class="profile-bio">
+      <h2>Takımlar Şampiyonluğu Geçmişi</h2>
+      <p>İlk katılım: <strong>${escapeHtml(team.first_entry ?? "—")}</strong></p>
+      ${titleYearsHtml}
+    </section>
+    ${history.length
+      ? `<section class="result-panel"><div class="table-wrap"><table class="results-table"><thead><tr><th>Sezon</th><th>Sıra</th><th>Puan</th></tr></thead><tbody>${historyRows}</tbody></table></div></section>`
+      : `<div class="empty-state"><span class="empty-mark">—</span><h2>Şampiyonluk geçmişi bulunamadı</h2><p>Bu takım için geçmiş sezon sıralaması kaydı bulunmuyor.</p></div>`}`;
+}
+
 async function route() {
   const { path, params } = parseRoute();
   updateNavigation(path);
@@ -525,6 +647,20 @@ async function route() {
     }
     if (path === "/drivers") {
       renderDrivers(await requestCached("/drivers"));
+      return;
+    }
+    if (path === "/teams") {
+      renderTeams(await requestCached("/teams"));
+      return;
+    }
+    const teamMatch = path.match(/^\/teams\/([^/]+)$/);
+    if (teamMatch) {
+      const teamId = encodeURIComponent(decodeURIComponent(teamMatch[1]));
+      const [team, championships] = await Promise.all([
+        requestCached(`/teams/${teamId}`),
+        requestCached(`/teams/${teamId}/championships`).catch(() => null),
+      ]);
+      renderTeamProfile(team, championships);
       return;
     }
     const grandPrixMatch = path.match(/^\/grand-prix\/([^/]+)$/);
@@ -581,6 +717,9 @@ app.addEventListener("error", (event) => {
   const img = event.target;
   if (img instanceof HTMLImageElement && img.hasAttribute("data-driver-avatar")) {
     img.parentElement.innerHTML = driverFallbackSvg;
+  }
+  if (img instanceof HTMLImageElement && img.hasAttribute("data-team-avatar")) {
+    img.parentElement.innerHTML = teamFallbackSvg;
   }
 }, true);
 

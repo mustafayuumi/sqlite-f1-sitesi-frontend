@@ -140,6 +140,29 @@ a.race-card:hover { transform: translateY(-2px); border-color: #c4c9d1; backgrou
 .profile-result span:first-child { color: var(--red); font: 10px var(--mono); }
 .profile-result em { color: var(--muted); font: normal 10px var(--mono); }
 
+.team-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.team-card { position: relative; display: flex; align-items: center; gap: 18px; min-height: 132px; overflow: hidden; padding: 20px; border: 1px solid var(--line); border-radius: 10px; background: linear-gradient(120deg, rgb(215 25 53 / 4%), transparent 65%), var(--surface); box-shadow: 0 2px 8px rgb(24 26 32 / 4%); transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease; }
+.team-card:hover { transform: translateY(-2px); border-color: #c4c9d1; box-shadow: 0 8px 20px rgb(24 26 32 / 7%); }
+.team-avatar { flex: 0 0 76px; width: 76px; height: 76px; display: grid; place-items: center; overflow: hidden; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-raised); color: #8c93a0; }
+.team-avatar img { width: 100%; height: 100%; object-fit: contain; padding: 8px; display: block; }
+.team-avatar svg { width: 40px; height: 40px; }
+.team-info { min-width: 0; flex: 1; padding-right: 18px; }
+.team-info h2 { margin: 0 0 4px; font-size: 18px; font-weight: 700; line-height: 1.25; }
+.team-full-name { margin: 0 0 8px; color: var(--muted); font-size: 12px; }
+.team-meta { display: flex; flex-wrap: wrap; gap: 6px 12px; color: #4a505b; font: 11px var(--mono); }
+.team-meta strong { color: var(--red); }
+.team-profile-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 0 0 24px; }
+.team-section-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 0 0 32px; }
+.info-panel { padding: 20px 24px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.info-panel h2 { margin: 0 0 14px; font-size: 16px; }
+.info-list { display: grid; gap: 10px; }
+.info-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--page); }
+.info-row strong { display: block; font-size: 14px; }
+.info-row span { color: var(--muted); font-size: 12px; }
+.info-row .mono-tag { color: var(--red); font: 600 12px var(--mono); white-space: nowrap; }
+.title-years { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.year-pill { padding: 5px 10px; border: 1px solid rgb(215 25 53 / 30%); border-radius: 999px; background: rgb(215 25 53 / 8%); color: var(--red-dark); font: 500 11px var(--mono); }
+
 .loading-state, .empty-state, .error-state { display: grid; min-height: 250px; place-content: center; justify-items: center; padding: 35px; border: 1px solid var(--line); background: var(--surface); text-align: center; }
 .loading-state { display: flex; min-height: 300px; align-items: center; justify-content: center; gap: 13px; color: var(--muted); font-size: 13px; }
 .spinner { width: 17px; height: 17px; border: 2px solid #d5d9df; border-top-color: var(--red); border-radius: 50%; animation: spin .8s linear infinite; }
@@ -178,6 +201,9 @@ a.race-card:hover { transform: translateY(-2px); border-color: #c4c9d1; backgrou
   .race-date span { display: inline; margin-left: 6px; }
   .race-arrow { grid-column: 3; grid-row: 1 / span 2; }
   .driver-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .team-grid { grid-template-columns: 1fr; }
+  .team-profile-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .team-section-grid { grid-template-columns: 1fr; }
   .driver-card { min-height: 120px; gap: 14px; padding: 15px 16px; }
   .driver-media { flex-basis: 60px; }
   .driver-avatar { width: 60px; height: 60px; }
