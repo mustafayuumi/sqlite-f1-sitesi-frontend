@@ -47,3 +47,7 @@
 ## 8. Pilot resimlerini media klasöründe depolama
 
 > kartlar güzel şimdi pilotların resimlerini de ekle. resimleri media adında bi klasör oluşturup içinde depola. kartlarda resimlerde pilotların resmi görünsün
+
+## 9. Pilot detay sayfasında resim, biyografi ve kariyer istatistikleri
+
+> pilotların üstüne tıklayınca açılan sayfada da pilot resmi, pilot biyografisi görünsün ardından aşağı kaydırınca çıktığı yarışlar görünsün. şampiyonluk sayısı podyum sayısı pole sayısı istatistikleri de görünsün, ekteki readmede api endpointleri yazıyor

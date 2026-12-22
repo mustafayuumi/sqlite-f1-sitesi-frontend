@@ -113,13 +113,24 @@ a.race-card:hover { transform: translateY(-2px); border-color: #c4c9d1; backgrou
 .driver-info p { margin: 0; color: var(--muted); font-size: 12px; }
 .driver-card-arrow { position: absolute; right: 16px; bottom: 14px; color: var(--muted); font-size: 18px; transition: color .2s ease, transform .2s ease; }
 .driver-card:hover .driver-card-arrow { color: var(--red); transform: translate(2px, -2px); }
-.profile-top { display: flex; align-items: center; gap: 25px; margin: 0 0 32px; padding: 26px; border: 1px solid var(--line); background: linear-gradient(120deg, rgb(239 35 60 / 8%), transparent 60%), var(--surface); }
-.profile-number { color: var(--red); font: 600 clamp(42px, 7vw, 72px)/1 var(--display); }
-.profile-top h1 { margin: 0 0 7px; font-size: clamp(30px, 4vw, 46px); }
+.profile-top { display: flex; flex-wrap: wrap; align-items: center; gap: 22px; margin: 0 0 18px; padding: 24px; border: 1px solid var(--line); border-radius: 10px; background: linear-gradient(120deg, rgb(215 25 53 / 7%), transparent 60%), var(--surface); }
+.profile-avatar { flex: 0 0 96px; width: 96px; height: 96px; display: grid; place-items: center; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: linear-gradient(160deg, #f8f9fb, #eaedf2); color: #8c93a0; }
+.profile-avatar img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+.profile-avatar svg { width: 52px; height: 52px; }
+.profile-number { color: var(--red); font: 700 clamp(38px, 6vw, 64px)/1 var(--display); }
+.profile-identity { min-width: 0; flex: 1; }
+.profile-top h1 { margin: 0 0 7px; font-size: clamp(28px, 4vw, 44px); }
 .profile-top p { margin: 0; color: var(--muted); }
 .profile-team { margin-left: auto; text-align: right; }
 .profile-team span { display: block; margin-bottom: 6px; color: var(--muted); font: 10px var(--mono); letter-spacing: .7px; text-transform: uppercase; }
-.profile-team strong { font: 500 14px var(--display); }
+.profile-team strong { font: 600 14px var(--display); }
+.profile-bio { margin: 0 0 18px; padding: 20px 24px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.profile-bio h2 { margin: 0 0 8px; font-size: 16px; }
+.profile-bio p { margin: 0; color: #3d434e; font-size: 14px; line-height: 1.7; }
+.profile-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0 0 32px; }
+.stat-card { padding: 18px 20px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.stat-card span { display: block; margin-bottom: 8px; color: var(--muted); font: 10px var(--mono); letter-spacing: .7px; text-transform: uppercase; }
+.stat-card strong { color: var(--text); font: 700 30px/1 var(--display); }
 .profile-race { margin-bottom: 12px; overflow: hidden; border: 1px solid var(--line); background: var(--surface); }
 .profile-race-heading { display: flex; align-items: center; gap: 12px; padding: 15px 18px; border-bottom: 1px solid var(--line); }
 .profile-race-round { color: var(--red); font: 11px var(--mono); }
@@ -193,7 +204,10 @@ a.race-card:hover { transform: translateY(-2px); border-color: #c4c9d1; backgrou
   .driver-grid { grid-template-columns: 1fr; }
   .driver-card { min-height: 92px; }
   .profile-top { gap: 16px; padding: 18px; }
-  .profile-team strong { max-width: 110px; font-size: 12px; }
+  .profile-avatar { flex-basis: 76px; width: 76px; height: 76px; }
+  .profile-team { margin-left: 0; text-align: left; width: 100%; }
+  .profile-team strong { max-width: none; font-size: 13px; }
+  .profile-stats { grid-template-columns: 1fr; }
   .profile-result { gap: 6px; padding: 7px; font-size: 10px; }
   .site-footer { font-size: 9px; }
 }

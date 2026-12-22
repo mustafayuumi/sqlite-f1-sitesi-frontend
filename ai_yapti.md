@@ -69,3 +69,11 @@ Bu dosya, projede tamamlanan işleri ve kararları başka bir yapay zekânın ve
 - [app.js](file:///d:/kod/sqlite-f1-sitesi/sqlite-f1-sitesi-frontend/app.js) içinde `driverPortrait` işlevini `media/<driver_id>.png` yolunu kullanacak şekilde güncelledim ve eksik görseller için capture-phase `error` dinleyicisiyle (`driverFallbackSvg`) otomatik SVG geri dönüşü ekledim.
 - [styles.css](file:///d:/kod/sqlite-f1-sitesi/sqlite-f1-sitesi-frontend/styles.css) içinde `.driver-avatar img` için `object-position: top center` ayarını ekledim.
 - Doğrulama: `media/*.png` altında 23 adet geçerli PNG dosyası doğrulandı; `git diff --check` temiz geçti.
+
+## Adım 9 — Pilot detay sayfasında resim, biyografi ve kariyer istatistikleri
+
+- Kullanıcının pilot detay sayfası istemini `prompt.md` dosyasına ekledim.
+- [app.js](file:///d:/kod/sqlite-f1-sitesi/sqlite-f1-sitesi-frontend/app.js) içinde `#/drivers/{driver_id}` rotası artık `GET /api/v1/drivers/{driver_id}` ile birlikte `GET /api/v1/drivers/{driver_id}/career-stats` endpointine paralel istek atar.
+- `renderDriverProfile` ve `buildDriverBiography` ile pilot detay sayfasının üst bölümüne pilot resmi (`driverPortrait` / `media/<driver_id>.png`), pilot biyografisi (`.profile-bio`) ve `Şampiyonluk`, `Podyum`, `Pole Pozisyonu` istatistik kartları (`.profile-stats` -> `titles`, `podiums`, `poles`) eklendi; hemen altında pilotun çıktığı yarışlar ve seans sonuçları listelenir.
+- [styles.css](file:///d:/kod/sqlite-f1-sitesi/sqlite-f1-sitesi-frontend/styles.css) içinde `.profile-avatar`, `.profile-bio`, `.profile-stats`, `.stat-card` stilleri ve mobil düzenlemeleri eklendi; [README.md](file:///d:/kod/sqlite-f1-sitesi/sqlite-f1-sitesi-frontend/README.md) yeni `/api/v1/drivers/career-stats` ve `/api/v1/drivers/{driver_id}/career-stats` endpointleriyle güncellendi.
+- Doğrulama: Canlı backend'de `/api/v1/drivers/verstappen/career-stats` (`titles: 4, podiums: 141, poles: 51`), `/api/v1/drivers/ayumu-iwasa/career-stats` (`0` değerleri) ve `/api/v1/drivers/career-stats` (37 pilot) doğrulandı; `git diff --check` temiz geçti.

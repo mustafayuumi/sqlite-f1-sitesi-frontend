@@ -22,6 +22,8 @@ Frontend, [backend](https://github.com/mustafayuumi/sqlite-f1-sitesi-backend) ta
 - `GET /api/v1/grand-prix/{grand_prix_id}/sessions` — Grand Prix seansları
 - `GET /api/v1/sessions/{session_id}/results` — Seans sonuçları
 - `GET /api/v1/drivers` — Sezon pilotları
+- `GET /api/v1/drivers/career-stats` — 2026 pilotlarının kariyer pole, podyum ve şampiyonluk sayıları
+- `GET /api/v1/drivers/{driver_id}/career-stats` — Seçilen pilotun kariyer pole, podyum ve şampiyonluk sayıları
 - `GET /api/v1/drivers/{driver_id}` — Pilot profili ve sezon sonuçları
 
 Koleksiyon yanıtları `{ "data": [...] }`, pilot profil yanıtı `{ "data": { "driver": {...}, "results": [...] } }` biçimindedir. Backend veritabanı boşsa takvim veya sonuç listeleri boş dönebilir.

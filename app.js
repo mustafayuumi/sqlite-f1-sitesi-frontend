@@ -261,7 +261,44 @@ function renderDrivers(drivers) {
     ${drivers.length ? `<div class="driver-grid">${cards}</div>` : `<div class="empty-state"><span class="empty-mark">—</span><h2>Pilot verisi bulunamadı</h2><p>Backend henüz ${SEASON} sezonu için pilot listesi sunmuyor.</p></div>`}`;
 }
 
-function renderDriverProfile(profile) {
+function buildDriverBiography(driver, careerStats, latestTeam, results) {
+  if (driver.biography || driver.bio) {
+    return driver.biography || driver.bio;
+  }
+  const gpCount = new Set(results.map((item) => String(item.grand_prix_id))).size;
+  const parts = [];
+  const introBits = [driver.name];
+  if (driver.nationality) introBits.push(`${driver.nationality} uyruklu`);
+  introBits.push("Formula 1 pilotudur.");
+  parts.push(introBits.join(" "));
+
+  const seasonBits = [];
+  if (driver.driver_number !== null && driver.driver_number !== undefined) {
+    seasonBits.push(`${driver.driver_number} numara ile`);
+  }
+  if (latestTeam) {
+    seasonBits.push(`${latestTeam} takımı adına`);
+  }
+  if (seasonBits.length) {
+    parts.push(`${SEASON} sezonunda ${seasonBits.join(" ")} piste çıkmaktadır.`);
+  }
+
+  if (careerStats) {
+    const { titles = 0, podiums = 0, poles = 0 } = careerStats;
+    if (titles > 0 || podiums > 0 || poles > 0) {
+      parts.push(`Kariyerinde ${titles} dünya şampiyonluğu, ${podiums} podyum ve ${poles} pole pozisyonu bulunmaktadır.`);
+    } else {
+      parts.push("Kariyer istatistiklerinde henüz dünya şampiyonluğu, podyum veya pole pozisyonu kaydı bulunmamaktadır.");
+    }
+  }
+
+  if (gpCount > 0) {
+    parts.push(`${SEASON} sezonunda ${gpCount} Grand Prix hafta sonunda toplam ${results.length} seansta yer almıştır.`);
+  }
+  return parts.join(" ");
+}
+
+function renderDriverProfile(profile, careerStats = null) {
   const driver = profile.driver;
   if (!driver) throw new Error("Pilot profilinde driver alanı bulunamadı.");
   const results = Array.isArray(profile.results) ? profile.results : [];
@@ -272,6 +309,23 @@ function renderDriverProfile(profile) {
     grouped.get(key).results.push(result);
   });
   const latestTeam = results.length ? results[results.length - 1].team_name : null;
+  const biography = buildDriverBiography(driver, careerStats, latestTeam, results);
+  const statsHtml = `
+    <section class="profile-stats" aria-label="Kariyer istatistikleri">
+      <div class="stat-card">
+        <span>Şampiyonluk</span>
+        <strong>${careerStats ? escapeHtml(careerStats.titles ?? 0) : "—"}</strong>
+      </div>
+      <div class="stat-card">
+        <span>Podyum</span>
+        <strong>${careerStats ? escapeHtml(careerStats.podiums ?? 0) : "—"}</strong>
+      </div>
+      <div class="stat-card">
+        <span>Pole Pozisyonu</span>
+        <strong>${careerStats ? escapeHtml(careerStats.poles ?? 0) : "—"}</strong>
+      </div>
+    </section>`;
+
   const races = [...grouped.values()].map((race) => `
     <article class="profile-race">
       <div class="profile-race-heading"><span class="profile-race-round">${String(race.round).padStart(2, "0")}</span><h3>${escapeHtml(race.name)}</h3></div>
@@ -281,11 +335,17 @@ function renderDriverProfile(profile) {
   app.innerHTML = `
     <a class="back-link" href="#/drivers">← Pilotlara dön</a>
     <section class="profile-top">
+      <div class="profile-avatar">${driverPortrait(driver)}</div>
       <span class="profile-number">${escapeHtml(driver.driver_number ?? "—")}</span>
-      <div><p class="eyebrow">Pilot profili · ${SEASON}</p><h1>${escapeHtml(driver.name)}</h1><p>${escapeHtml([driver.code, driver.nationality].filter(Boolean).join(" · "))}</p></div>
+      <div class="profile-identity"><p class="eyebrow">Pilot profili · ${SEASON}</p><h1>${escapeHtml(driver.name)}</h1><p>${escapeHtml([driver.code, driver.nationality].filter(Boolean).join(" · "))}</p></div>
       <div class="profile-team"><span>Sezon takımı</span><strong>${escapeHtml(latestTeam || "Veri bekleniyor")}</strong></div>
     </section>
-    <div class="section-heading"><h2>Sezon sonuçları</h2><span class="section-meta">${results.length} SEANS</span></div>
+    <section class="profile-bio">
+      <h2>Biyografi</h2>
+      <p>${escapeHtml(biography)}</p>
+    </section>
+    ${statsHtml}
+    <div class="section-heading"><h2>Çıktığı yarışlar ve sezon sonuçları</h2><span class="section-meta">${results.length} SEANS</span></div>
     ${races || `<div class="empty-state"><span class="empty-mark">—</span><h2>Henüz sonuç kaydı yok</h2><p>Bu pilot için ${SEASON} sezonu antrenman, sıralama veya yarış sonucu bulunmuyor.</p></div>`}`;
 }
 
@@ -433,8 +493,12 @@ async function route() {
     }
     const driverMatch = path.match(/^\/drivers\/([^/]+)$/);
     if (driverMatch) {
-      const profile = await request(`/drivers/${encodeURIComponent(decodeURIComponent(driverMatch[1]))}`);
-      renderDriverProfile(profile);
+      const driverId = encodeURIComponent(decodeURIComponent(driverMatch[1]));
+      const [profile, careerStats] = await Promise.all([
+        requestCached(`/drivers/${driverId}`),
+        requestCached(`/drivers/${driverId}/career-stats`).catch(() => null),
+      ]);
+      renderDriverProfile(profile, careerStats);
       return;
     }
     app.innerHTML = `<div class="empty-state"><span class="empty-mark">?</span><h2>Sayfa bulunamadı</h2><p>İstediğin sayfa mevcut değil.</p><a class="back-link" href="#/">Takvime dön</a></div>`;
