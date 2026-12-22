@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f6f8">
+    <meta name="description" content="2026 Formula 1 sezonunun Grand Prix takvimi, seans sonuçları ve pilot profilleri.">
+    <title>F1 2026 — Paddock</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="site-header">
+        <a class="brand" href="#/" aria-label="F1 Paddock ana sayfa">
+          <span class="brand-mark" aria-hidden="true">F1</span>
+          <span class="brand-copy">PADDOCK<span>SEASON 2026</span></span>
+        </a>
+        <nav class="main-nav" aria-label="Ana menü">
+          <a href="#/" data-nav="calendar">Takvim</a>
+          <a href="#/drivers" data-nav="drivers">Pilotlar</a>
+        </nav>
+        <div class="header-season"><span class="live-dot"></span> 2026 SEZONU</div>
+      </header>
+
+      <main id="app" class="page-content" tabindex="-1">
+        <div class="loading-state"><span class="spinner"></span><span>Sezon verileri yükleniyor</span></div>
+      </main>
+
+      <footer class="site-footer">
+        <span>PADDOCK <span class="footer-year">/ 2026</span></span>
+        <span>Yarış hafta sonunun her detayı.</span>
+      </footer>
+    </div>
+  </body>
+</html>
