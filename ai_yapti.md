@@ -38,3 +38,34 @@ Bu dosya, projede tamamlanan işleri ve kararları başka bir yapay zekânın ve
 - Sezon sabitini, sayfa başlığını, meta açıklamasını, header/navbar etiketini ve footer etiketini 2026 yaptım. Takvim isteği artık `/api/v1/seasons/2026/grand-prix` yolunu kullanır.
 - README'ye backend'in daha önce bildirilen endpoint tanımının 2025 sezonu için olduğu ve 2026 API desteği yoksa takvim isteğinin 404 döneceği notunu ekledim.
 - Doğrulama: `node --check app.js` ve `git diff --check` başarılı oldu. Mock API smoke testleri 2026 takvim endpointini, GP seans/sonuçlarını, navbar sezon etiketini, açık tema ayarını ve API 404 mesajını doğruladı.
+
+## Adım 5 — 2026 backend uyumu ve port 5000 güncellemesi
+
+- `prompt.md` dosyasında belirtilen kalıcı kural gereği kullanıcının yeni istemini `prompt.md` dosyasına ekledim.
+- 5000 portunda çalışan canlı backend'i test ettim: `http://localhost:5000/api/v1` sağlık kontrolü `{"status":"ok"}` döndü ve tüm 2026 endpointleri (`/api/v1/seasons/2026/grand-prix`, `/api/v1/grand-prix/{id}/sessions`, `/api/v1/sessions/{id}/results`, `/api/v1/drivers`, `/api/v1/drivers/{id}`) canlı veri döndürdü (`http://127.0.0.1:5000` ise bu ortamda bağlantı reddi/erişim hatası verdi).
+- `app.js` içindeki API taban adresini öncelikli olarak `http://localhost:5000/api/v1` ve yedek olarak `http://127.0.0.1:5000/api/v1` kullanacak şekilde (`API_BASES` ve `fetchWithFallback`) güncelledim.
+- Canlı yarış sonuçlarında `position: null` olan (NC / Accident / Hydraulics vb.) kayıtlar ve `time: null` iken `gap` (`+2 laps` vb.) içeren kayıtlar için `formatPosition` ve `formatResultDetail` yardımcılarını ekledim; pilot profilindeki sonuç kartlarında da `position === null` durumunu `status` gösterecek şekilde düzelttim.
+- `README.md` dosyasını yalnızca 2026 sezonunu sunan güncel backend README'sine uygun olarak güncelledim (`localhost:5000` / `127.0.0.1:5000`, `python -m scripts.import_2026_data` ve `/api/v1` sağlık kontrolü notları).
+- Doğrulama: Canlı backend'de `http://localhost:5000/api/v1/seasons/2026/grand-prix` (23 GP), seanslar, sonuçlar (P1-P21 ve DNF/NC kayıtları), pilot listesi (37 pilot) ve pilot profili yanıtları doğrulandı; `Origin: http://localhost:5500` ile HTTP 200 ve `Access-Control-Allow-Origin: http://localhost:5500` CORS başlığı teyit edildi. `git diff --check` temiz geçti.
+
+## Adım 6 — Roboto fontu ve pilot kartları tasarımı
+
+- Kullanıcının font ve pilot kartı istemini `prompt.md` dosyasına ekledim.
+- [index.html](file:///d:/kod/sqlite-f1-sitesi/sqlite-f1-sitesi-frontend/index.html) içindeki Google Fonts bağlantısını `Roboto` ve `Roboto Mono` ile değiştirdim; [styles.css](file:///d:/kod/sqlite-f1-sitesi/sqlite-f1-sitesi-frontend/styles.css) içindeki `--sans`, `--display` ve `--mono` font değişkenlerini Roboto ailesine güncelledim.
+- Pilotlar sayfasındaki kart düzenini ([app.js](file:///d:/kod/sqlite-f1-sitesi/sqlite-f1-sitesi-frontend/app.js) `driverPortrait` / `renderDrivers` ve [styles.css](file:///d:/kod/sqlite-f1-sitesi/sqlite-f1-sitesi-frontend/styles.css) `.driver-card` / `.driver-media`) yeniledim: sol tarafta pilot resmi alanı (`image_url` / `headshot_url` / `photo_url` varsa görsel, yoksa SVG portre yer tutucusu) ve hemen altında pilot numarası, sağ tarafta ise pilot ismi ve kodu/uyruğu yer alacak şekilde düzenledim.
+- Doğrulama: `git diff --check` temiz geçti.
+
+## Adım 7 — Sıralama turları ve antrenman turları sekmeleri
+
+- Kullanıcının yeni sekme istemini `prompt.md` dosyasına ekledim.
+- [index.html](file:///d:/kod/sqlite-f1-sitesi/sqlite-f1-sitesi-frontend/index.html) üst menüsüne `Takvim` ve `Pilotlar` yanına `Sıralama Turları` (`#/qualifying`) ve `Antrenman Turları` (`#/practice`) sekmelerini ekledim; [styles.css](file:///d:/kod/sqlite-f1-sitesi/sqlite-f1-sitesi-frontend/styles.css) içinde 4 sekmeli menünün mobil ekranlarda da taşmadan görünmesi ve GP seans bloklarının (`.gp-session-block`) düzeni için stiller ekledim.
+- [app.js](file:///d:/kod/sqlite-f1-sitesi/sqlite-f1-sitesi-frontend/app.js) içinde `requestCached`, `mapWithConcurrency`, `renderCategoryPage` ve `switchGpBlockSession` işlevlerini ekledim. `Sıralama Turları` sayfası tüm GP'lerin `qualifying` ve (sprint hafta sonlarında) `sprint_qualifying` seans sonuçlarını, `Antrenman Turları` sayfası ise tüm GP'lerin `practice_1`, `practice_2`, `practice_3` seans sonuçlarını GP bazlı seans sekmeleriyle birlikte gösterir.
+- Doğrulama: Canlı backend üzerinde 23 Grand Prix'nin tamamında sıralama (23/23) ve antrenman (23/23) seanslarının bulunduğu doğrulandı; `git diff --check` temiz geçti.
+
+## Adım 8 — Pilot resimlerini media klasöründe depolama
+
+- Kullanıcının pilot görselleri istemini `prompt.md` dosyasına ekledim.
+- Proje kökünde `media/` klasörü oluşturdum ve OpenF1 API (`headshot_url`) üzerinden 2026/2025 oturumlarında görseli bulunan 23 ana F1 pilotunun portre görselini `media/<driver_id>.png` adıyla indirdim (OpenF1'de görseli bulunmayan 14 yedek/test pilotu için kartta yedek SVG portre simgesi gösterilir).
+- [app.js](file:///d:/kod/sqlite-f1-sitesi/sqlite-f1-sitesi-frontend/app.js) içinde `driverPortrait` işlevini `media/<driver_id>.png` yolunu kullanacak şekilde güncelledim ve eksik görseller için capture-phase `error` dinleyicisiyle (`driverFallbackSvg`) otomatik SVG geri dönüşü ekledim.
+- [styles.css](file:///d:/kod/sqlite-f1-sitesi/sqlite-f1-sitesi-frontend/styles.css) içinde `.driver-avatar img` için `object-position: top center` ayarını ekledim.
+- Doğrulama: `media/*.png` altında 23 adet geçerli PNG dosyası doğrulandı; `git diff --check` temiz geçti.

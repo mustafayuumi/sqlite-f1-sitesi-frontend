@@ -10,7 +10,7 @@ Statik dosyaları bir HTTP sunucusu üzerinden açın. Örneğin proje klasörü
 python3 -m http.server 5500
 ```
 
-Ardından `http://localhost:5500` adresini açın. API varsayılan olarak `http://127.0.0.1:5000/api/v1` adresinde beklenir. Başka bir API adresi kullanmak için `app.js` içindeki `API_BASE` değerini değiştirin.
+Ardından `http://localhost:5500` adresini açın. API varsayılan olarak 5000 portunda (`http://localhost:5000/api/v1`, yedek olarak `http://127.0.0.1:5000/api/v1`) beklenir. Başka bir API adresi kullanmak için `app.js` içindeki `API_BASES` listesini değiştirin.
 
 Tarayıcının API'ye istek atabilmesi için frontend ve backend aynı origin'den sunulmalı veya backend frontend origin'ine CORS izni vermelidir.
 
@@ -26,6 +26,6 @@ Frontend, [backend](https://github.com/mustafayuumi/sqlite-f1-sitesi-backend) ta
 
 Koleksiyon yanıtları `{ "data": [...] }`, pilot profil yanıtı `{ "data": { "driver": {...}, "results": [...] } }` biçimindedir. Backend veritabanı boşsa takvim veya sonuç listeleri boş dönebilir.
 
-Önceden paylaşılan backend endpoint tanımında yalnızca 2025 sezonu belirtilmişti. Backend henüz 2026 sezonunu sunmuyorsa takvim çağrısı 404 döner; frontend bunu açıkça bildirir. 2026 pilot, seans ve sonuçlarının görüntülenmesi için backend'in de 2026 verisi sağlaması gerekir.
+Backend yalnızca 2026 sezonu verilerini sunar. Veritabanı ilk kurulumda boşsa takvim veya sonuç listeleri boş dönebilir; bu durumda backend tarafında `python -m scripts.import_2026_data` komutuyla 2026 verileri içe aktarılmalıdır. Sağlık kontrolü `GET http://localhost:5000/api/v1` üzerinden `{"status":"ok"}` yanıtıyla doğrulanabilir.
 
 Kullanıcı istemleri `prompt.md`, tamamlanan adımlar ve devam notları `ai_yapti.md` dosyalarındadır.

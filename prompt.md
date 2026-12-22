@@ -31,3 +31,19 @@
 ## 4. Açık tema ve 2026 sezonu
 
 > tema düzenleyeceğiz. site açık temalı olacak bir de sezon 2025 sezonu değil 2026 sezonu navbarda sağda 2025 sezonu yazıyor o 2026 olacak
+
+## 5. 2026 backend uyumu ve port 5000 güncellemesi
+
+> prompt.md dosyasında geçmişte yazdığım promptlar var her promptta geçerli olacak komutları aynen uygula, backend readmesini ekte yükledim o backende uygun şekilde endpointleri güncelle, şuan 5000inci portta backend çalışıyor
+
+## 6. Roboto fontu ve pilot kartları tasarımı
+
+> tasarımı bu sefer iyi yapmışsın fontu roboto ile değiştir. pilotlar sayfasında pilotlar kart şeklinde görünsün solda pilot resmi altında numarası sağda da pilot ismi görünsün
+
+## 7. Sıralama turları ve antrenman turları sekmeleri
+
+> takvim ve pilotlar sekmelerinin yanına bir de sıralama turları antrenman turları sekmeleri olsun bütün gplerin sıralama turları sıralmalarını ve antrenman turları sıralamalarını göstersin
+
+## 8. Pilot resimlerini media klasöründe depolama
+
+> kartlar güzel şimdi pilotların resimlerini de ekle. resimleri media adında bi klasör oluşturup içinde depola. kartlarda resimlerde pilotların resmi görünsün
