@@ -94,3 +94,8 @@
 ## 19. Docker build kontrolü
 
 > docker build etmiyor kontrol et
+
+
+## 20. Sezon yorumları sayfası
+
+> prompt.mddeki geçmiş promptlardan her promptta geçerli olanları uygulamaya devam et. takımlar sekmesinin yanına bir de sezon yorumları sayfası eklemek istiyorum backendde veritabanını hazırladım ekteki readmede ihtiyacın olan endpointler var. sezon yorumları sayfasında insanlar sezon hakkındaki görüşlerini paylaşacaklar. görünecek ad ve yorum girecekler sadece

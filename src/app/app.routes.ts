@@ -6,6 +6,7 @@ import { DriversComponent } from './pages/drivers/drivers.component';
 import { DriverProfileComponent } from './pages/driver-profile/driver-profile.component';
 import { TeamsComponent } from './pages/teams/teams.component';
 import { TeamProfileComponent } from './pages/team-profile/team-profile.component';
+import { SeasonCommentsComponent } from './pages/season-comments/season-comments.component';
 import { NotFoundComponent } from './pages/not-found/not-found.component';
 
 export const routes: Routes = [
@@ -17,5 +18,6 @@ export const routes: Routes = [
   { path: 'drivers/:id', component: DriverProfileComponent },
   { path: 'teams', component: TeamsComponent },
   { path: 'teams/:id', component: TeamProfileComponent },
+  { path: 'comments', component: SeasonCommentsComponent },
   { path: '**', component: NotFoundComponent },
 ];

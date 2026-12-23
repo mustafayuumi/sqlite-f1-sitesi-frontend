@@ -161,3 +161,11 @@ Bu dosya, projede tamamlanan işleri ve kararları başka bir yapay zekânın ve
   2. `src/app/pages/session-category/session-category.component.ts`: `mapWithConcurrency` callback dönüş tipi `Promise<GpBlock | null>` olarak açıkça belirtilerek `TS2322` / `TS2677` tip hatası giderildi.
   3. `angular.json`: `production` yapılandırmasında `optimization.fonts: false` ayarlanarak Docker build sırasında Google Fonts inlining hatası giderildi.
 - `docker build -t f1-paddock-frontend .` başarıyla tamamlandı (`Application bundle generation complete`).
+
+
+## 2026-12-23 - Sezon Yorumları Sayfası
+- `src/app/models/f1.models.ts` içine `SeasonComment` ve `CreateSeasonCommentPayload` arayüzleri eklendi.
+- `src/app/services/f1-api.service.ts` içine `GET /api/v1/comments` (`getComments`) ve `POST /api/v1/comments` (`createComment`) metodları eklendi; `fetchWithFallback` ve `request` metodları `RequestInit` destekleyecek şekilde güncellendi.
+- `src/app/pages/season-comments/season-comments.component.ts` oluşturuldu: yalnızca `display_name` (Görünecek Ad) ve `comment` (Yorum) alanları içeren form ile yorum paylaşımı ve en yeniden en eskiye yorum listeleme eklendi.
+- `src/app/app.routes.ts` içine `/comments` rotası, `src/app/app.component.ts` içine Takımlar sekmesinin yanına `Sezon Yorumları` navigasyon bağlantısı eklendi.
+- `prompt.md` ve `ai_yapti.md` güncellendi.

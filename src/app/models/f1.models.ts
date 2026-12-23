@@ -105,3 +105,15 @@ export interface TeamChampionships {
   history?: TeamHistoryItem[];
   title_years?: (string | number)[];
 }
+
+export interface SeasonComment {
+  id: number | string;
+  display_name: string;
+  comment: string;
+  created_at?: string;
+}
+
+export interface CreateSeasonCommentPayload {
+  display_name: string;
+  comment: string;
+}

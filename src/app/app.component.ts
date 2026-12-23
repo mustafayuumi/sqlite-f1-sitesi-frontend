@@ -18,6 +18,7 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
           <a routerLink="/practice" routerLinkActive="active">Antrenman Turları</a>
           <a routerLink="/drivers" routerLinkActive="active">Pilotlar</a>
           <a routerLink="/teams" routerLinkActive="active">Takımlar</a>
+          <a routerLink="/comments" routerLinkActive="active">Sezon Yorumları</a>
         </nav>
         <div class="header-season"><span class="live-dot"></span> 2026 SEZONU</div>
       </header>

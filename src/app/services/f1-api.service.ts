@@ -9,6 +9,8 @@ import {
   SessionResult,
   Team,
   TeamChampionships,
+  SeasonComment,
+  CreateSeasonCommentPayload,
 } from '../models/f1.models';
 import { SEASON } from '../utils/formatters';
 
@@ -25,7 +27,7 @@ export class F1ApiService {
   private activeApiBase = this.apiBases[0];
   private readonly cache = new Map<string, Promise<unknown>>();
 
-  private async fetchWithFallback(path: string): Promise<Response> {
+  private async fetchWithFallback(path: string, init?: RequestInit): Promise<Response> {
     const candidates = [
       this.activeApiBase,
       ...this.apiBases.filter((base) => base !== this.activeApiBase),
@@ -34,7 +36,11 @@ export class F1ApiService {
     for (const base of candidates) {
       try {
         const response = await fetch(`${base}${path}`, {
-          headers: { Accept: 'application/json' },
+          ...init,
+          headers: {
+            Accept: 'application/json',
+            ...(init?.headers ?? {}),
+          },
         });
         this.activeApiBase = base;
         return response;
@@ -48,8 +54,8 @@ export class F1ApiService {
     );
   }
 
-  private async request<T>(path: string): Promise<T> {
-    const response = await this.fetchWithFallback(path);
+  private async request<T>(path: string, init?: RequestInit): Promise<T> {
+    const response = await this.fetchWithFallback(path, init);
 
     let payload: ApiResponse<T>;
     try {
@@ -132,6 +138,20 @@ export class F1ApiService {
     return this.requestCached<TeamChampionships>(
       `/teams/${encodeURIComponent(teamId)}/championships`,
     ).catch(() => null);
+  }
+
+  getComments(): Promise<SeasonComment[]> {
+    return this.request<SeasonComment[]>('/comments');
+  }
+
+  createComment(payload: CreateSeasonCommentPayload): Promise<SeasonComment> {
+    return this.request<SeasonComment>('/comments', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(payload),
+    });
   }
 
   async mapWithConcurrency<T, R>(
