@@ -1,0 +1,9 @@
+services:
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: f1-paddock-frontend
+    ports:
+      - "4200:80"
+    restart: unless-stopped

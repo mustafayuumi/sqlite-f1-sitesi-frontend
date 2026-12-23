@@ -124,3 +124,40 @@ Bu dosya, projede tamamlanan işleri ve kararları başka bir yapay zekânın ve
 
 - Kullanıcının istemini `prompt.md` dosyasına ekledim.
 - [app.js](file:///d:/kod/sqlite-f1-sitesi/sqlite-f1-sitesi-frontend/app.js) içinde takvim kartlarına `data-search-country` özelliğiyle Türkçe ülke adını (`translateCountry(race.country)`) ekledim ve `bindCardSearch` işlevine `extraAttr` desteği ekleyerek takvim aramasında hem Grand Prix başlığının hem de Türkçe ülke adının aranabilmesini sağladım (ör. `"çin"` yazınca `Chinese Grand Prix` bulunur).
+
+
+## 17. Angular 19 ve Docker ile yeniden yazma
+
+- `prompt.md` dosyasına 17. istem eklendi.
+- Proje `app.js` merkezli vanilla JS yapısından **Angular 19 (standalone components)** mimarisine taşındı; mevcut açık tema, Roboto fontu, renkler, kart yapısı ve tüm sayfalar/özellikler korundu:
+  - `src/app/models/f1.models.ts`: API veri modelleri
+  - `src/app/utils/formatters.ts`: Türkçe ülke isimleri, bayrak URL eşlemeleri, seans etiketleri, tarih/round/pozisyon formatlayıcıları
+  - `src/app/services/f1-api.service.ts`: `localhost:5000` / `127.0.0.1:5000` fallback, önbellekleme ve eşzamanlı istek yardımcıları
+  - `src/app/components/results-table/results-table.component.ts` & `src/app/components/search-toolbar/search-toolbar.component.ts`: Ortak bileşenler
+  - `src/app/pages/`: `calendar`, `grand-prix`, `session-category` (sıralama ve antrenman turları), `drivers`, `driver-profile` (Kimi Antonelli özel biyografi cümlesi dahil), `teams`, `team-profile` (`active_from - Günümüz` gösterimi dahil) ve `not-found` sayfaları
+  - `src/app/app.routes.ts` & `src/app/app.config.ts`: `withHashLocation()` ile `#/` URL uyumluluğu
+  - `src/styles.css`: Mevcut tasarım ve tema stilleri korundu
+  - `angular.json`: `media/` klasörü doğrudan `/media` olarak asset çıktısına bağlandı
+- Docker yapılandırması eklendi:
+  - `Dockerfile`: `node:22-alpine` build aşaması + `nginx:alpine` çalışma aşaması
+  - `nginx.conf`: SPA fallback ve `/media/` cache ayarı
+  - `docker-compose.yml`: `4200:80` port yönlendirmesi
+  - `.dockerignore`: Gereksiz dosya/klasör dışlamaları
+- `.gitignore` oluşturuldu (`node_modules`, `dist`, `.angular/cache`, editör/OS dosyaları ve loglar eklendi).
+- **Not:** Docker build doğrulaması çalıştırıldığında Docker Desktop daemon'u kapalı olduğu için (`dockerDesktopLinuxEngine` bulunamadı) build tamamlanamadı; Docker Desktop başlatıldıktan sonra `docker compose up --build` ile çalıştırılabilir.
+
+
+## 18. README.md çalıştırma talimatları
+
+- `prompt.md` dosyasına 18. istem eklendi.
+- `README.md`, Angular 19 ve Docker yapısına göre güncellendi (`docker compose up --build`, arka plan modu, durdurma komutu, yerel `npm start` seçeneği, `src/app/services/f1-api.service.ts` API ayarı ve takım endpointleri eklendi).
+
+
+## 19. Docker build kontrolü ve düzeltmeler
+
+- `prompt.md` dosyasına 19. istem eklendi.
+- `docker build -t f1-paddock-frontend .` çalıştırılarak 3 build hatası tespit edildi ve giderildi:
+  1. `src/app/app.config.ts`: `./app/app.routes` import yolu `./app.routes` olarak düzeltildi.
+  2. `src/app/pages/session-category/session-category.component.ts`: `mapWithConcurrency` callback dönüş tipi `Promise<GpBlock | null>` olarak açıkça belirtilerek `TS2322` / `TS2677` tip hatası giderildi.
+  3. `angular.json`: `production` yapılandırmasında `optimization.fonts: false` ayarlanarak Docker build sırasında Google Fonts inlining hatası giderildi.
+- `docker build -t f1-paddock-frontend .` başarıyla tamamlandı (`Application bundle generation complete`).

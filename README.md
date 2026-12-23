@@ -1,33 +1,71 @@
-# F1 2026
+# F1 2026 — Paddock
 
-F1 2026 Grand Prix takvimini, antrenman/sıralama/yarış sonuçlarını ve pilot sezon profillerini gösteren HTML, CSS ve JavaScript frontend'i.
+F1 2026 Grand Prix takvimini, antrenman/sıralama/yarış sonuçlarını, pilot profillerini ve takımları gösteren **Angular 19** frontend uygulaması.
 
-## Çalıştırma
+## Docker ile Çalıştırma (Önerilen)
 
-Statik dosyaları bir HTTP sunucusu üzerinden açın. Örneğin proje klasöründe:
+Node.js ve diğer tüm bağımlılıklar Docker içinde sağlanır. Bilgisayarınızda **Docker Desktop**'ın açık olması yeterlidir.
 
-```bash
-python3 -m http.server 5500
+Proje klasöründe şu komutu çalıştırın:
+
+```powershell
+docker compose up --build
 ```
 
-Ardından `http://localhost:5500` adresini açın. API varsayılan olarak 5000 portunda (`http://localhost:5000/api/v1`, yedek olarak `http://127.0.0.1:5000/api/v1`) beklenir. Başka bir API adresi kullanmak için `app.js` içindeki `API_BASES` listesini değiştirin.
+Uygulama hazır olduğunda tarayıcıdan şu adresi açın:
 
-Tarayıcının API'ye istek atabilmesi için frontend ve backend aynı origin'den sunulmalı veya backend frontend origin'ine CORS izni vermelidir.
+- **Frontend:** `http://localhost:4200`
 
-## API endpointleri
+Arka planda çalıştırmak için:
 
-Frontend, [backend](https://github.com/mustafayuumi/sqlite-f1-sitesi-backend) tarafından sunulan API yapısını kullanır. Takvim isteği 2026 sezonunu hedefler:
+```powershell
+docker compose up --build -d
+```
+
+Durdurmak için:
+
+```powershell
+docker compose down
+```
+
+### Yerel Node.js ile Çalıştırma (İsteğe Bağlı)
+
+Docker yerine yerel Node.js kullanmak isterseniz:
+
+```powershell
+npm install
+npm start
+```
+
+Ardından `http://localhost:4200` adresini açın.
+
+## API Ayarı ve Gereksinimler
+
+API varsayılan olarak `5000` portunda beklenir:
+
+- `http://localhost:5000/api/v1` (yedek olarak `http://127.0.0.1:5000/api/v1`)
+
+Farklı bir API adresi kullanmak için `src/app/services/f1-api.service.ts` dosyasındaki `apiBases` listesini güncelleyin.
+
+Tarayıcının API'ye istek atabilmesi için backend'in `http://localhost:4200` origin'ine CORS izni vermesi gerekir.
+
+## Kullanılan API Endpointleri
+
+Frontend, [backend](https://github.com/mustafayuumi/sqlite-f1-sitesi-backend) tarafından sunulan API yapısını kullanır:
 
 - `GET /api/v1/seasons/2026/grand-prix` — Grand Prix takvimi
 - `GET /api/v1/grand-prix/{grand_prix_id}/sessions` — Grand Prix seansları
 - `GET /api/v1/sessions/{session_id}/results` — Seans sonuçları
 - `GET /api/v1/drivers` — Sezon pilotları
-- `GET /api/v1/drivers/career-stats` — 2026 pilotlarının kariyer pole, podyum ve şampiyonluk sayıları
-- `GET /api/v1/drivers/{driver_id}/career-stats` — Seçilen pilotun kariyer pole, podyum ve şampiyonluk sayıları
 - `GET /api/v1/drivers/{driver_id}` — Pilot profili ve sezon sonuçları
+- `GET /api/v1/drivers/{driver_id}/career-stats` — Pilotun kariyer pole, podyum ve şampiyonluk sayıları
+- `GET /api/v1/teams` — Sezon takımları
+- `GET /api/v1/teams/{team_id}` — Takım profili, pilotları ve yöneticileri
+- `GET /api/v1/teams/{team_id}/championships` — Takımın şampiyonluk geçmişi
 
-Koleksiyon yanıtları `{ "data": [...] }`, pilot profil yanıtı `{ "data": { "driver": {...}, "results": [...] } }` biçimindedir. Backend veritabanı boşsa takvim veya sonuç listeleri boş dönebilir.
+Backend veritabanı ilk kurulumda boşsa backend tarafında `python -m scripts.import_2026_data` komutuyla 2026 verileri içe aktarılmalıdır. Sağlık kontrolü `GET http://localhost:5000/api/v1` üzerinden doğrulanabilir.
 
-Backend yalnızca 2026 sezonu verilerini sunar. Veritabanı ilk kurulumda boşsa takvim veya sonuç listeleri boş dönebilir; bu durumda backend tarafında `python -m scripts.import_2026_data` komutuyla 2026 verileri içe aktarılmalıdır. Sağlık kontrolü `GET http://localhost:5000/api/v1` üzerinden `{"status":"ok"}` yanıtıyla doğrulanabilir.
+## Proje Notları
 
-Kullanıcı istemleri `prompt.md`, tamamlanan adımlar ve devam notları `ai_yapti.md` dosyalarındadır.
+- Kullanıcı istemleri: `prompt.md`
+- Tamamlanan adımlar ve ilerleme notları: `ai_yapti.md`

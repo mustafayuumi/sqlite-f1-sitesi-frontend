@@ -79,3 +79,18 @@
 ## 16. Takvim aramasında Türkçe ülke adı desteği
 
 > takvimde aramada ülke ismini türkçe yazınca da bulsun çin yazınca da chinese grand prixi bulsun örnek olarak
+
+
+## 17. Angular framework ve Docker ile yeniden yazma
+
+> prompt.mdde sana geçmişte verdiğim komutlar var her komutta geçerli olmasını istediklerimi uygula, bu proje çıktı olarak hoşuma gitti fakat dosya yapısı app.jse toplandı. angular frameworkü ile projeyi tekrar yazmanı istiyorum arayüz görünümü aynı kalsın renkler tema kart yapısı vs. sadece angular ile yaz. nodejs i ve diğer ihtiyacın olacka bileşenleri docker ile sağla. gitignorea eklenemen gereken klasörleri de ekle
+
+
+## 18. README.md çalıştırma talimatları
+
+> nasıl çalıştırılacağını da readme.mdye yaz
+
+
+## 19. Docker build kontrolü
+
+> docker build etmiyor kontrol et
