@@ -174,3 +174,4 @@ Bu dosya, projede tamamlanan işleri ve kararları başka bir yapay zekânın ve
 ## 2026-12-26 - Aramada Boşlukları Yoksayma
 - `src/app/utils/formatters.ts` içindeki `normalizeTr` fonksiyonu `replace(/\s+/g, '')` ile güncellendi; böylece Takvim, Pilotlar ve Takımlar sayfalarındaki tüm arama kutuları baştaki, sondaki ve harfler arasındaki boşlukları yoksayarak arama yapar (ör. `ç    in` → `çin`).
 - `prompt.md` ve `ai_yapti.md` güncellendi.
+- Kök dizindeki eski `app.js` içindeki `bindCardSearch` → `applyFilter` fonksiyonu da `normalizeSearch` (`replace(/\s+/g, "")`) ile güncellendi.

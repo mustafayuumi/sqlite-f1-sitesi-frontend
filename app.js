@@ -232,14 +232,18 @@ function bindCardSearch({ listSelector, cardSelector, titleSelector, extraAttr =
 
   const cards = [...listEl.querySelectorAll(cardSelector)];
 
+  function normalizeSearch(value) {
+    return (value || "").replace(/\s+/g, "").toLocaleLowerCase("tr-TR");
+  }
+
   function applyFilter() {
-    const query = input.value.trim().toLocaleLowerCase("tr-TR");
+    const query = normalizeSearch(input.value);
     let visibleCount = 0;
 
     cards.forEach((card) => {
       const titleEl = card.querySelector(titleSelector);
-      const titleText = (titleEl?.textContent || "").trim().toLocaleLowerCase("tr-TR");
-      const extraText = extraAttr ? (card.getAttribute(extraAttr) || "").trim().toLocaleLowerCase("tr-TR") : "";
+      const titleText = normalizeSearch(titleEl?.textContent);
+      const extraText = extraAttr ? normalizeSearch(card.getAttribute(extraAttr)) : "";
       const matches = !query || titleText.includes(query) || (extraText && extraText.includes(query));
       card.classList.toggle("is-hidden", !matches);
       if (matches) visibleCount += 1;
