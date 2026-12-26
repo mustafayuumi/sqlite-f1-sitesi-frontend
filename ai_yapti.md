@@ -169,3 +169,8 @@ Bu dosya, projede tamamlanan işleri ve kararları başka bir yapay zekânın ve
 - `src/app/pages/season-comments/season-comments.component.ts` oluşturuldu: yalnızca `display_name` (Görünecek Ad) ve `comment` (Yorum) alanları içeren form ile yorum paylaşımı ve en yeniden en eskiye yorum listeleme eklendi.
 - `src/app/app.routes.ts` içine `/comments` rotası, `src/app/app.component.ts` içine Takımlar sekmesinin yanına `Sezon Yorumları` navigasyon bağlantısı eklendi.
 - `prompt.md` ve `ai_yapti.md` güncellendi.
+
+
+## 2026-12-26 - Aramada Boşlukları Yoksayma
+- `src/app/utils/formatters.ts` içindeki `normalizeTr` fonksiyonu `replace(/\s+/g, '')` ile güncellendi; böylece Takvim, Pilotlar ve Takımlar sayfalarındaki tüm arama kutuları baştaki, sondaki ve harfler arasındaki boşlukları yoksayarak arama yapar (ör. `ç    in` → `çin`).
+- `prompt.md` ve `ai_yapti.md` güncellendi.

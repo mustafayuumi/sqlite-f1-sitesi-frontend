@@ -99,3 +99,8 @@
 ## 20. Sezon yorumları sayfası
 
 > prompt.mddeki geçmiş promptlardan her promptta geçerli olanları uygulamaya devam et. takımlar sekmesinin yanına bir de sezon yorumları sayfası eklemek istiyorum backendde veritabanını hazırladım ekteki readmede ihtiyacın olan endpointler var. sezon yorumları sayfasında insanlar sezon hakkındaki görüşlerini paylaşacaklar. görünecek ad ve yorum girecekler sadece
+
+
+## 21. Aramada boşlukları yoksayma
+
+> arama özelliğinde harfler arasındaki boşluıkları yoksayıp arama sonucunu gösterecek şekilde yaz örneğin ç    in yazıldığında çin gpsini gösterecek. bütün arama kutuları için uygula

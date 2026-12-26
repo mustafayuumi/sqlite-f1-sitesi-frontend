@@ -110,5 +110,5 @@ export function formatResultDetail(result: { time?: string; status?: string; gap
 }
 
 export function normalizeTr(value?: string): string {
-  return (value || '').trim().toLocaleLowerCase('tr-TR');
+  return (value || '').replace(/\s+/g, '').toLocaleLowerCase('tr-TR');
 }
