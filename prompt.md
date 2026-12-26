@@ -104,3 +104,8 @@
 ## 21. Aramada boşlukları yoksayma
 
 > arama özelliğinde harfler arasındaki boşluıkları yoksayıp arama sonucunu gösterecek şekilde yaz örneğin ç    in yazıldığında çin gpsini gösterecek. bütün arama kutuları için uygula
+
+
+## 22. README.md'ye proje mimarisi ekleme
+
+> readmeye proje mimarisini de yaz
